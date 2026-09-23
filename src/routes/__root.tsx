@@ -11,6 +11,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { BuildProvider } from "@/lib/buildStore";
+import { SiteHeader } from "@/components/SiteHeader";
 
 function NotFoundComponent() {
   return (
@@ -125,8 +127,17 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <BuildProvider>
+        <div className="min-h-screen bg-background">
+          <SiteHeader />
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+          <footer className="mt-10 border-t border-border py-6 text-center text-xs text-muted-foreground">
+            PCForge · all performance and power figures are calculated estimates from published
+            specifications.
+          </footer>
+        </div>
+      </BuildProvider>
     </QueryClientProvider>
   );
 }
