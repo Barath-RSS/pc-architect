@@ -164,7 +164,16 @@ export function LiveAnalyzer({ build }: { build: Build }) {
         </div>
         <div className="mt-4 rounded-md border border-border/70 bg-background/40 p-3">
           <div className="flex items-center gap-2">
-            <Zap className={cn("size-4", `text-${headroomTone}`)} />
+            <Zap
+              className={cn(
+                "size-4",
+                headroomTone === "destructive"
+                  ? "text-destructive"
+                  : headroomTone === "warning"
+                    ? "text-warning"
+                    : "text-success",
+              )}
+            />
             <p className="text-sm font-medium">{headroom.title}</p>
           </div>
           <p className="mt-1 text-xs text-muted-foreground">{headroom.message}</p>
