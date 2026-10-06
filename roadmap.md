@@ -1,0 +1,4 @@
+- [ ] Expand all nine component categories to at least 20 options.
+- [ ] Add retailer search links and highlight build cost and priciest parts.
+- [ ] Build and verify a compatible AI-powered shortlist flow.
+- [ ] Resolve existing type errors and check every content page's metadata.
