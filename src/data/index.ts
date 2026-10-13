@@ -20,6 +20,17 @@ import { coolers } from "./coolers";
 import { cases } from "./cases";
 import { caseFans } from "./fans";
 import type { CategoryId } from "./types";
+import {
+  extraCpus,
+  extraGpus,
+  extraMotherboards,
+  extraRamKits,
+  extraStorageDevices,
+  extraPsus,
+  extraCoolers,
+  extraCases,
+  extraCaseFans,
+} from "./expanded";
 
 export const categoryMeta: Array<{
   id: CategoryId;
@@ -39,15 +50,15 @@ export const categoryMeta: Array<{
 ];
 
 export const catalogue = {
-  cpu: cpus,
-  motherboard: motherboards,
-  ram: ramKits,
-  gpu: gpus,
-  cooler: coolers,
-  storage: storageDevices,
-  psu: psus,
-  case: cases,
-  fans: caseFans,
+  cpu: [...cpus, ...extraCpus],
+  motherboard: [...motherboards, ...extraMotherboards],
+  ram: [...ramKits, ...extraRamKits],
+  gpu: [...gpus, ...extraGpus],
+  cooler: [...coolers, ...extraCoolers],
+  storage: [...storageDevices, ...extraStorageDevices],
+  psu: [...psus, ...extraPsus],
+  case: [...cases, ...extraCases],
+  fans: [...caseFans, ...extraCaseFans],
 } as const;
 
 export function findComponent(category: CategoryId, id: string) {
