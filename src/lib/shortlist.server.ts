@@ -39,16 +39,17 @@ const formatCandidateForModel = (candidate: Candidate) => ({
   cost: candidate.total,
   estimatedAverageFps: candidate.avgFps,
   components: [
-    candidate.build.cpu,
-    candidate.build.motherboard,
-    candidate.build.ram,
-    candidate.build.gpu,
-    candidate.build.cooler,
-    ...candidate.build.storage,
-    candidate.build.psu,
-    candidate.build.case,
-    candidate.build.fans,
-  ].filter((part): part is BaseComponent => part !== null).map((part) => ({
+    { category: "cpu" as const, part: candidate.build.cpu },
+    { category: "motherboard" as const, part: candidate.build.motherboard },
+    { category: "ram" as const, part: candidate.build.ram },
+    { category: "gpu" as const, part: candidate.build.gpu },
+    { category: "cooler" as const, part: candidate.build.cooler },
+    ...candidate.build.storage.map((part) => ({ category: "storage" as const, part })),
+    { category: "psu" as const, part: candidate.build.psu },
+    { category: "case" as const, part: candidate.build.case },
+    { category: "fans" as const, part: candidate.build.fans },
+  ].filter((entry): entry is { category: CategoryId; part: BaseComponent } => entry.part !== null).map(({ category, part }) => ({
+    category,
     id: part.id,
     brand: part.brand,
     model: part.model,
@@ -157,10 +158,10 @@ function buildCandidates(input: ShortlistInput): Candidate[] {
     .sort((a, b) => {
       const aFpsFit = Math.min(a.avgFps, input.targetFps) / input.targetFps;
       const bFpsFit = Math.min(b.avgFps, input.targetFps) / input.targetFps;
-      const aValue = a.avgFps / Math.max(1, a.total);
-      const bValue = b.avgFps / Math.max(1, b.total);
-      const aScore = aFpsFit * goalWeight + aValue * (1 - goalWeight) * 100000;
-      const bScore = bFpsFit * goalWeight + bValue * (1 - goalWeight) * 100000;
+      const aValue = Math.min(1, input.budget / Math.max(1, a.total));
+      const bValue = Math.min(1, input.budget / Math.max(1, b.total));
+      const aScore = aFpsFit * goalWeight + aValue * (1 - goalWeight);
+      const bScore = bFpsFit * goalWeight + bValue * (1 - goalWeight);
       return bScore - aScore;
     })
     .slice(0, 12);
