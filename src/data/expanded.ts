@@ -58,7 +58,7 @@ export const extraGpus = expand(gpus, gpuSpecs.map(([brand, model, price, vram, 
   patch: { vram, vramType: brand === "NVIDIA" && model.includes("RTX 50") ? "GDDR7" : "GDDR6", lengthMm: rasterIndex > 115 ? 340 : rasterIndex < 50 ? 245 : 300, slots: rasterIndex > 110 ? 3 : 2, heightMm: 135, recommendedPsu: watts > 350 ? 850 : watts > 240 ? 750 : 600, power_watts: watts, maxBoardPower, powerConnectors: watts > 300 ? "1 × 12V-2x6" : "2 × 8-pin", pcieGeneration: 4, hdmiVersion: "HDMI 2.1", displayPortVersion: "DisplayPort 2.1", maxResolution: "7680 × 4320", maxRefresh: 240, rayTracing: brand !== "Intel", upscaling: brand === "NVIDIA" ? ["DLSS"] : brand === "AMD" ? ["FSR"] : ["XeSS"], frameGeneration: brand !== "Intel", benchmarks: { timeSpy: rasterIndex * 290, steelNomad: rasterIndex * 84, superposition: rasterIndex * 210, rasterIndex, rtPenalty: brand === "NVIDIA" ? 0.72 : 0.62 } },
 })));
 
-const boardSpecs: Array<[string, string, number, string, string, string]> = [
+const boardSpecs: Array<[string, string, number, string, string, Motherboard["formFactor"]]> = [
   ["ASUS", "ROG Crosshair X870E Hero", 69990, "AM5", "X870E", "ATX"], ["ASUS", "Prime X670E-Pro WiFi", 32990, "AM5", "X670E", "ATX"],
   ["ASUS", "TUF Gaming B650-Plus WiFi", 21990, "AM5", "B650", "ATX"], ["ASUS", "Pro WS B650M-Silver", 28990, "AM5", "B650", "Micro-ATX"],
   ["ASUS", "ROG Maximus Z890 Hero", 79990, "LGA1851", "Z890", "ATX"], ["MSI", "MEG Z890 ACE", 89990, "LGA1851", "Z890", "ATX"],
@@ -71,7 +71,7 @@ export const extraMotherboards = expand(motherboards, boardSpecs.map(([brand, mo
   patch: { socket, chipset, formFactor, ramType: socket === "AM4" ? "DDR4" : "DDR5", maxRam: formFactor === "Mini-ITX" ? 96 : 192, ramSlots: formFactor === "Mini-ITX" ? 2 : 4, maxRamFrequency: socket === "AM4" ? 4400 : 8000, pcieX16Slots: formFactor === "Mini-ITX" ? 1 : 2, pcieSmallSlots: formFactor === "Mini-ITX" ? 0 : 1, m2Slots: formFactor === "Mini-ITX" ? 2 : 4, sataPorts: 4, wifi: true, wifiVersion: "Wi-Fi 6E", bluetooth: true, bluetoothVersion: "5.3", power_watts: 55 },
 })));
 
-const ramSpecs: Array<[string, string, number, string, number, number, number, boolean]> = [
+const ramSpecs: Array<[string, string, number, RAMKit["generation"], number, number, number, boolean]> = [
   ["Corsair", "Dominator Titanium 64GB", 22990, "DDR5", 64, 2, 6000, true], ["Corsair", "Vengeance 32GB 5200", 7990, "DDR5", 32, 2, 5200, false],
   ["G.Skill", "Trident Z5 Royal 32GB 7200", 18990, "DDR5", 32, 2, 7200, true], ["Kingston", "Fury Renegade 48GB", 15990, "DDR5", 48, 2, 6400, true],
   ["TeamGroup", "T-Force Delta RGB 32GB", 10990, "DDR5", 32, 2, 6000, true], ["Crucial", "Pro 32GB 4800", 7990, "DDR5", 32, 2, 4800, false],

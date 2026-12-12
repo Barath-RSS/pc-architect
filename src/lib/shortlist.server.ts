@@ -38,7 +38,7 @@ const formatCandidateForModel = (candidate: Candidate) => ({
   id: candidate.id,
   cost: candidate.total,
   estimatedAverageFps: candidate.avgFps,
-  components: [
+  components: ([
     { category: "cpu" as const, part: candidate.build.cpu },
     { category: "motherboard" as const, part: candidate.build.motherboard },
     { category: "ram" as const, part: candidate.build.ram },
@@ -48,13 +48,15 @@ const formatCandidateForModel = (candidate: Candidate) => ({
     { category: "psu" as const, part: candidate.build.psu },
     { category: "case" as const, part: candidate.build.case },
     { category: "fans" as const, part: candidate.build.fans },
-  ].filter((entry): entry is { category: CategoryId; part: BaseComponent } => entry.part !== null).map(({ category, part }) => ({
+  ] as Array<{ category: CategoryId; part: BaseComponent | null }>)
+    .filter((entry): entry is { category: CategoryId; part: BaseComponent } => entry.part !== null)
+    .map(({ category, part }) => ({
     category,
     id: part.id,
     brand: part.brand,
     model: part.model,
     price: part.price,
-  })),
+    })),
 });
 
 function bestPartsForPair(cpu: Build["cpu"], gpu: Build["gpu"]): Build | null {

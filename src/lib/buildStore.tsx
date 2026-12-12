@@ -52,17 +52,17 @@ function find<T extends { id: string }>(list: readonly T[], id: unknown): T | nu
 
 export function deserialise(selection: Selection): Build {
   return {
-    cpu: find(catalogue.cpu, selection.cpu),
-    motherboard: find(catalogue.motherboard, selection.motherboard),
-    ram: find(catalogue.ram, selection.ram),
-    gpu: find(catalogue.gpu, selection.gpu),
-    cooler: find(catalogue.cooler, selection.cooler),
-    storage: Array.isArray(selection.storage)
-      ? (selection.storage.map((id) => find(catalogue.storage, id)).filter(Boolean) as Storage[])
+    cpu: find(catalogue.cpu, selection["cpu"]),
+    motherboard: find(catalogue.motherboard, selection["motherboard"]),
+    ram: find(catalogue.ram, selection["ram"]),
+    gpu: find(catalogue.gpu, selection["gpu"]),
+    cooler: find(catalogue.cooler, selection["cooler"]),
+    storage: Array.isArray(selection["storage"])
+      ? (selection["storage"].map((id) => find(catalogue.storage, id)).filter(Boolean) as Storage[])
       : [],
-    psu: find(catalogue.psu, selection.psu),
-    case: find(catalogue.case, selection.case),
-    fans: find(catalogue.fans, selection.fans),
+    psu: find(catalogue.psu, selection["psu"]),
+    case: find(catalogue.case, selection["case"]),
+    fans: find(catalogue.fans, selection["fans"]),
   };
 }
 
